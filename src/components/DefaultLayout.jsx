@@ -1,5 +1,6 @@
 import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
 import { useStateContext } from "../context/ContextProvider.jsx";
+import {Navbar} from "./NavBar.jsx";
 export default function DefaultLayout() {
     const { user, token, setUser, setToken, loading } = useStateContext();
     const navigate = useNavigate();
@@ -27,7 +28,7 @@ export default function DefaultLayout() {
 
     return (
         <div style={{ minHeight: '100vh', background: '#F9FAFB' }}>
-            <p>Deafulttt</p>
+            <Navbar/>
            <Outlet/>
         </div>
     );
