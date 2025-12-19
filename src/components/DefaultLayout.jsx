@@ -7,9 +7,7 @@ export default function DefaultLayout() {
     console.log("user:", user);
     console.log("token:", token);
 
-    if (!token) {
-        return <Navigate to="/home" replace />;
-    }
+
 
     if (loading) {
         return (
@@ -29,12 +27,8 @@ export default function DefaultLayout() {
 
     return (
         <div style={{ minHeight: '100vh', background: '#F9FAFB' }}>
-
-
-            <main>
-                <Outlet/>
-
-            </main>
+            <p>Deafulttt</p>
+           <Outlet/>
         </div>
     );
 }

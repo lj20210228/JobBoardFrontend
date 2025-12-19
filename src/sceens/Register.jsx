@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Briefcase, Mail, Lock, User as UserIcon, AlertCircle } from 'lucide-react';
+import axiosClient from "../axiosClient.js";
+import {useStateContext} from "../context/ContextProvider.jsx";
 
 export const Register = () => {
     const [name, setName] = useState('');
@@ -10,33 +12,30 @@ export const Register = () => {
     const [role, setRole] = useState('student');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
-    const { register } = useAuth();
+    const { setUser, setToken } = useStateContext();
     const navigate = useNavigate();
 
-    const handleSubmit = async () => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        setError('');
-
-        if (password !== confirmPassword) {
-            setError('Lozinke se ne podudaraju');
-            return;
-        }
-
-        if (password.length < 8) {
-            setError('Lozinka mora imati najmanje 8 karaktera');
-            return;
-        }
-
+        setError("");
         setLoading(true);
 
-        try {
-            await register(name, email, password, role);
-            navigate('/dashboard');
-        } catch (err) {
-            setError(err.message || 'Greška prilikom registracije');
-        } finally {
-            setLoading(false);
-        }
+        axiosClient
+            .post("/register", { name,email, password,role })
+            .then(({ data }) => {
+                console.log(data);
+                setToken(data.token);
+                setUser(data.user);
+                navigate("/autenticate");
+
+            })
+            .catch((err) => {
+                console.log(err.message);
+
+                const backendError = err?.message || "Greška prilikom registracije";
+                setError(backendError);
+            })
+            .finally(() => setLoading(false));
     };
 
     return (
@@ -70,7 +69,7 @@ export const Register = () => {
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
                                 required
-                                style={{ width: '100%', padding: '0.75rem 0.75rem 0.75rem 2.5rem', border: '1px solid #d1d5db', borderRadius: '0.375rem', fontSize: '1rem', outline: 'none' }}
+                                style={{ width: '100%',boxSizing:"border-box", padding: '0.75rem 0.75rem 0.75rem 2.5rem', border: '1px solid #d1d5db', borderRadius: '0.375rem', fontSize: '1rem', outline: 'none' }}
                                 onFocus={(e) => e.target.style.borderColor = '#667eea'}
                                 onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                                 placeholder="Vaše ime"
@@ -89,7 +88,7 @@ export const Register = () => {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 required
-                                style={{ width: '100%', padding: '0.75rem 0.75rem 0.75rem 2.5rem', border: '1px solid #d1d5db', borderRadius: '0.375rem', fontSize: '1rem', outline: 'none' }}
+                                style={{ width: '100%',boxSizing:"border-box", padding: '0.75rem 0.75rem 0.75rem 2.5rem', border: '1px solid #d1d5db', borderRadius: '0.375rem', fontSize: '1rem', outline: 'none' }}
                                 onFocus={(e) => e.target.style.borderColor = '#667eea'}
                                 onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                                 placeholder="vas@email.com"
@@ -126,7 +125,7 @@ export const Register = () => {
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 required
-                                style={{ width: '100%', padding: '0.75rem 0.75rem 0.75rem 2.5rem', border: '1px solid #d1d5db', borderRadius: '0.375rem', fontSize: '1rem', outline: 'none' }}
+                                style={{ width: '100%',boxSizing:"border-box", padding: '0.75rem 0.75rem 0.75rem 2.5rem', border: '1px solid #d1d5db', borderRadius: '0.375rem', fontSize: '1rem', outline: 'none' }}
                                 onFocus={(e) => e.target.style.borderColor = '#667eea'}
                                 onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                                 placeholder="••••••••"
@@ -145,7 +144,7 @@ export const Register = () => {
                                 value={confirmPassword}
                                 onChange={(e) => setConfirmPassword(e.target.value)}
                                 required
-                                style={{ width: '100%', padding: '0.75rem 0.75rem 0.75rem 2.5rem', border: '1px solid #d1d5db', borderRadius: '0.375rem', fontSize: '1rem', outline: 'none' }}
+                                style={{ width: '100%',boxSizing:"border-box", padding: '0.75rem 0.75rem 0.75rem 2.5rem', border: '1px solid #d1d5db', borderRadius: '0.375rem', fontSize: '1rem', outline: 'none' }}
                                 onFocus={(e) => e.target.style.borderColor = '#667eea'}
                                 onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                                 placeholder="••••••••"

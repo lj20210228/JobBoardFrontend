@@ -29,7 +29,7 @@ const router = createBrowserRouter([
     },
 
     {
-        path: "/",
+        path: "/autenticate",
         element: <DefaultLayout />,
         children: [
             {
@@ -42,9 +42,9 @@ const router = createBrowserRouter([
                 path: "admin",
                 element: <ProtectedRoute allowedRoles={["admin"]} />,
                 children: [
-                    {
-                        element: <HomeAdmin />,
-                    },
+
+                    { index: true, element: <HomeAdmin /> },
+
 
                 ],
             },
@@ -52,8 +52,8 @@ const router = createBrowserRouter([
                 path: "company",
                 element: <ProtectedRoute allowedRoles={["company"]} />,
                 children: [
-                    {
-                        element: <HomeCompany />,
+
+                    { index: true, element: <HomeCompany />
 
                     },
 
@@ -63,10 +63,7 @@ const router = createBrowserRouter([
                 path: "student",
                 element: <ProtectedRoute allowedRoles={["student"]} />,
                 children: [
-                    {
-                        element: <HomeStudent />,
-
-                    },
+                    { index: true, element: <HomeStudent /> },
 
                 ],
             },
@@ -74,10 +71,8 @@ const router = createBrowserRouter([
                 path: "alumni",
                 element: <ProtectedRoute allowedRoles={["alumni"]} />,
                 children: [
-                    {
-                        element: <HomeAlumni />,
+                    { index: true, element: <HomeAlumni /> },
 
-                    },
 
                 ],
             },
@@ -87,7 +82,7 @@ const router = createBrowserRouter([
 
     {
         path: "*",
-        element: <Login />,
+        element: <Home />,
     },
 ]);
 
