@@ -25,17 +25,27 @@ export const Navbar = () => {
                     {token  ? (
                         <>
 
-                            <Link to="/autenticate/jobs" style={{ textDecoration: 'none', color: 'white', padding: '0.5rem 1rem', borderRadius: '0.25rem', transition: 'background-color 0.2s' }}
-                                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)'}
-                                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
-                                Poslovi
-                            </Link>
+                            {user?.role !== 'company' && (
+                                <>
+                                    <Link
+                                        to="/autenticate/jobs"
+                                        style={{ textDecoration: 'none', color: 'white', padding: '0.5rem 1rem', borderRadius: '0.25rem' }}
+                                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)'}
+                                        onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                                    >
+                                        Poslovi
+                                    </Link>
 
-                            <Link to="/autenticate/companies" style={{ textDecoration: 'none', color: 'white', padding: '0.5rem 1rem', borderRadius: '0.25rem', transition: 'background-color 0.2s' }}
-                                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)'}
-                                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
-                                Kompanije
-                            </Link>
+                                    <Link
+                                        to="/autenticate/companies"
+                                        style={{ textDecoration: 'none', color: 'white', padding: '0.5rem 1rem', borderRadius: '0.25rem' }}
+                                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)'}
+                                        onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                                    >
+                                        Kompanije
+                                    </Link>
+                                </>
+                            )}
 
                             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', paddingLeft: '1rem', borderLeft: '1px solid rgba(255,255,255,0.2)' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
