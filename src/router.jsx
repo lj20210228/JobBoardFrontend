@@ -8,7 +8,6 @@ import {Login} from "./sceens/Login.jsx";
 import {Register} from "./sceens/Register.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import HomeRedirect from "./components/HomeRedirect.jsx";
-import HomeAdmin from "./sceens/admin/HomeAdmin.jsx";
 import HomeCompany from "./sceens/company/HomeCompany.jsx";
 import HomeStudent from "./sceens/student/HomeStudent.jsx";
 import HomeAlumni from "./sceens/alumni/HomeAlumni.jsx";
@@ -16,6 +15,7 @@ import {Home} from "./sceens/Home.jsx";
 import {Jobs} from "./sceens/Jobs.jsx";
 import {Companies} from "./sceens/Companies.jsx";
 import JobApplications from "./sceens/company/JobApplications.jsx";
+import MyComments from "./sceens/alumni/MyComments.jsx";
 
 
 
@@ -41,16 +41,7 @@ const router = createBrowserRouter([
                     { index: true, element: <HomeRedirect/> },
                 ],
             },
-            {
-                path: "admin",
-                element: <ProtectedRoute allowedRoles={["admin"]} />,
-                children: [
 
-                    { index: true, element: <HomeAdmin /> },
-
-
-                ],
-            },
             {
                 path: "company",
                 element: <ProtectedRoute allowedRoles={["company"]} />,
@@ -79,6 +70,10 @@ const router = createBrowserRouter([
                 element: <ProtectedRoute allowedRoles={["alumni"]} />,
                 children: [
                     { index: true, element: <HomeAlumni /> },
+                    {
+                        path: "my-comments",
+                        element: <MyComments />
+                    }
 
 
                 ],

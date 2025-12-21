@@ -27,14 +27,19 @@ export const Navbar = () => {
 
                             {user?.role !== 'company' && (
                                 <>
-                                    <Link
-                                        to="/autenticate/jobs"
-                                        style={{ textDecoration: 'none', color: 'white', padding: '0.5rem 1rem', borderRadius: '0.25rem' }}
-                                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)'}
-                                        onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
-                                    >
-                                        Poslovi
-                                    </Link>
+                                    {user?.role==='student' && (
+                                        <Link
+                                            to="/autenticate/jobs"
+                                            style={{ textDecoration: 'none', color: 'white', padding: '0.5rem 1rem', borderRadius: '0.25rem' }}
+                                            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)'}
+                                            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                                        >
+                                            Poslovi
+                                        </Link>
+                                    )
+
+                                    }
+
 
                                     <Link
                                         to="/autenticate/companies"
