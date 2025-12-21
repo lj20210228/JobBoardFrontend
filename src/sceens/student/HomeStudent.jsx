@@ -13,7 +13,8 @@ import {applicationAPI} from "../../api/applicationApi.js";
     const loadApplications = async () => {
         try {
             const data = await applicationAPI.getByUser();
-            setApplications(data.applications || []);
+            console.log(data.data)
+            setApplications(data.data.applications || []);
         } catch (error) {
             console.error('Error loading applications:', error);
         } finally {
@@ -123,11 +124,11 @@ import {applicationAPI} from "../../api/applicationApi.js";
                                 >
                                     <div>
                                         <h4 style={{ fontSize: '1.125rem', fontWeight: '600', color: '#1f2937', marginBottom: '0.25rem' }}>
-                                            {app.job_title}
+                                            {app.job.title}
                                         </h4>
-                                        <p style={{ color: '#6b7280', fontSize: '0.875rem' }}>{app.company_name}</p>
+                                        <p style={{ color: '#6b7280', fontSize: '0.875rem' }}>{app.job.company.name}</p>
                                         <p style={{ color: '#9ca3af', fontSize: '0.875rem', marginTop: '0.25rem' }}>
-                                            Aplicirano: {new Date(app.created_at).toLocaleDateString('sr-RS')}
+                                            Aplicirano: {new Date(app.job.deadline).toLocaleDateString('sr-RS')}
                                         </p>
                                     </div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', backgroundColor: `${getStatusColor(app.status)}20`, color: getStatusColor(app.status), padding: '0.5rem 1rem', borderRadius: '0.375rem', fontWeight: '600', fontSize: '0.875rem' }}>
