@@ -108,7 +108,7 @@ import {applicationAPI} from "../../api/applicationApi.js";
                             <h3 style={{ fontSize: '1.25rem', color: '#1f2937', marginBottom: '0.5rem' }}>Nema prijava</h3>
                             <p style={{ color: '#6b7280', marginBottom: '1rem' }}>Još niste aplicirali ni na jedan oglas</p>
                             <Link
-                                to="/jobs"
+                                to="/autenticate/jobs"
                                 style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', backgroundColor: '#667eea', color: 'white', padding: '0.75rem 1.5rem', borderRadius: '0.375rem', textDecoration: 'none', fontWeight: '600' }}
                             >
                                 Pregledaj oglase
