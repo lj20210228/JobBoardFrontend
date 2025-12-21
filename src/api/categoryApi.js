@@ -15,4 +15,5 @@ export const categoryAPI = {
 
     delete: (id) =>
         axiosClient.delete(`/category/${id}`),
+    getAll: () => axiosClient.get(`/category`),
 };

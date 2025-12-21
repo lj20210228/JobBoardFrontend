@@ -1,7 +1,6 @@
 import axiosClient from "../axiosClient.js";
 
 export const jobApi = {
-    getAll: () => axiosClient.get('/jobs'),
 
     getByCompany: (companyId) =>
         axiosClient.get(`/jobs/company/${companyId}`),

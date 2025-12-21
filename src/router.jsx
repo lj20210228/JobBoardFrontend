@@ -13,6 +13,9 @@ import HomeCompany from "./sceens/company/HomeCompany.jsx";
 import HomeStudent from "./sceens/student/HomeStudent.jsx";
 import HomeAlumni from "./sceens/alumni/HomeAlumni.jsx";
 import {Home} from "./sceens/Home.jsx";
+import {Jobs} from "./sceens/Jobs.jsx";
+import {Companies} from "./sceens/Companies.jsx";
+import JobApplications from "./sceens/company/JobApplications.jsx";
 
 
 
@@ -56,6 +59,10 @@ const router = createBrowserRouter([
                     { index: true, element: <HomeCompany />
 
                     },
+                    {
+                        path: "jobs/:jobId/applications",
+                        element: <JobApplications />
+                    }
 
                 ],
             },
@@ -74,6 +81,20 @@ const router = createBrowserRouter([
                     { index: true, element: <HomeAlumni /> },
 
 
+                ],
+            },
+            {
+                path: "jobs",
+                element: <ProtectedRoute allowedRoles={[]} />, // Svi autentifikovani korisnici mogu pristupiti
+                children: [
+                    { index: true, element: <Jobs /> },  // Komponenta Jobs
+                ],
+            },
+            {
+                path: "companies",
+                element: <ProtectedRoute allowedRoles={[]} />, // Svi autentifikovani korisnici mogu pristupiti
+                children: [
+                    { index: true, element: <Companies /> },  // Komponenta Companies
                 ],
             },
 
