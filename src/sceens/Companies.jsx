@@ -2,15 +2,23 @@ import React, {useEffect, useState} from 'react';
 import {Building2, Search, MapPin, Users, Star} from 'lucide-react';
 import {companyAPI} from "../api/companyApi.js";
 import CommentModal from "./CommentModal.jsx";
+import CompanyMap from "./CompanyMap.jsx";
 
 export const Companies = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCompany, setSelectedCompany] = useState(null);
     const [companies, setCompanies] = useState([]);
+
     const loadCompanies = async (name = "") => {
         const res = await companyAPI.search(name);
-        console.log(res.data.companies);
-        setCompanies(res.data.companies || []);
+        const companiesData = res.data.companies || [];
+
+        // zadrži samo one koje imaju koordinate
+        const validCompanies = companiesData.filter(
+            c => c.latitude && c.longitude
+        );
+
+        setCompanies(validCompanies);
     };
 
     const handleSearch = () => {
@@ -100,6 +108,10 @@ export const Companies = () => {
                             </div>
                         </div>
                     ))}
+                    {companies.length > 0 && (
+                        <CompanyMap companies={companies} />
+                    )}
+
                 </div>
             </div>
         </div>
