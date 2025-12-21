@@ -5,10 +5,11 @@ import {useStateContext} from "../context/ContextProvider.jsx";
 
 export const Navbar = () => {
 
-    const {user,token}=useStateContext();
-
+    const { user, token, setUser, setToken } = useStateContext();
+    const navigate = useNavigate();
     const handleLogout = () => {
-        logout();
+        setToken(null);
+        setUser(null);
         navigate('/login');
     };
 
@@ -23,12 +24,12 @@ export const Navbar = () => {
                 <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
                     {token ? (
                         <>
-                            <Link to="/jobs" style={{ textDecoration: 'none', color: 'white', padding: '0.5rem 1rem', borderRadius: '0.25rem', transition: 'background-color 0.2s' }}
+                            <Link to="/autenticate/jobs" style={{ textDecoration: 'none', color: 'white', padding: '0.5rem 1rem', borderRadius: '0.25rem', transition: 'background-color 0.2s' }}
                                   onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)'}
                                   onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
                                 Poslovi
                             </Link>
-                            <Link to="/companies" style={{ textDecoration: 'none', color: 'white', padding: '0.5rem 1rem', borderRadius: '0.25rem', transition: 'background-color 0.2s' }}
+                            <Link to="/autenticate/companies" style={{ textDecoration: 'none', color: 'white', padding: '0.5rem 1rem', borderRadius: '0.25rem', transition: 'background-color 0.2s' }}
                                   onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)'}
                                   onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
                                 Kompanije
